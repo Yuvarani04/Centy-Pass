@@ -1,0 +1,26 @@
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build files
+build/
+dist/
+.react-router/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Local database backups only
+/centry-backup-*.sql
+/centry-before-*.sql
+
+# OS files
+.DS_Store
+Thumbs.db
+/centry-pass-api/notes.txt
