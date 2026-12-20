@@ -34,6 +34,17 @@ The repository contains:
 - Manage host verification PINs.
 - Manage security users and account status.
 
+# Centry Pass
+### Centralized Visitor Management System
+
+A Full-Stack Web Application for Campus Visitor Management.
+
+🌐 **Live Website:** https://centrypass.42web.io/
+
+💻 **GitHub Repository:** https://github.com/Yuvarani04/Centy-Pass
+
+--------
+
 ## Technology stack
 
 | Area | Technology |
