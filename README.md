@@ -1,6 +1,9 @@
 # Centry Pass
 
-Centry Pass is a full-stack visitor management system for a campus or institution. It provides visitor registration, QR passes, host arrival confirmation, security operations, employee management, security-user administration, dashboards, and reports.
+Developed by: Yuvarani V.
+Internship Organization: Skriptx
+
+Centry Pass is a full-stack web application developed during my internship at Skriptx. It is designed to streamline campus visitor management through digital registration, QR-based visitor passes, host verification, and security operations.
 
 The repository contains:
 
