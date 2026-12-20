@@ -5,6 +5,20 @@ Internship Organization: Skriptx
 
 Centry Pass is a full-stack web application developed during my internship at Skriptx. It is designed to streamline campus visitor management through digital registration, QR-based visitor passes, host verification, and security operations.
 
+
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/33d1c7d9-8713-4fa3-9fa9-d8af5f8a7989" />
+
+
+### Centralized Visitor Management System
+
+A Full-Stack Web Application for Campus Visitor Management.
+
+🌐 **Live Website:** https://centrypass.42web.io/
+
+💻 **GitHub Repository:** https://github.com/Yuvarani04/Centy-Pass
+
+--------
+
 The repository contains:
 
 - `centry-pass-app/`: React 19, TypeScript, React Router, Vite, and Tailwind CSS frontend.
@@ -38,15 +52,6 @@ The repository contains:
 - Manage security users and account status.
 
 
-### Centralized Visitor Management System
-
-A Full-Stack Web Application for Campus Visitor Management.
-
-🌐 **Live Website:** https://centrypass.42web.io/
-
-💻 **GitHub Repository:** https://github.com/Yuvarani04/Centy-Pass
-
---------
 
 ## Technology stack
 
@@ -62,8 +67,7 @@ A Full-Stack Web Application for Campus Visitor Management.
 ## Repository structure
 
 ```text
-centry pass 2/
-├── README.md
+Centry Pass/
 ├── centry-pass-app/
 │   ├── app/
 │   │   ├── components/
@@ -85,7 +89,7 @@ centry pass 2/
 │   │   └── Helpers.php
 │   ├── vendor/
 │   └── composer.json
-└── centry-*.sql
+└── README.md
 ```
 
 ## Prerequisites
