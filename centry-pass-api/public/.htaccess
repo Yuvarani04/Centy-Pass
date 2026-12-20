@@ -1,0 +1,9 @@
+
+RewriteEngine On
+
+# Allow existing files and directories
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route all other requests through Slim
+RewriteRule ^ index.php [QSA,L]

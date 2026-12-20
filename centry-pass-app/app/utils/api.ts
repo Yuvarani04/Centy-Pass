@@ -24,14 +24,16 @@ export function getConfirmArrivalUrl(
   return url.toString();
 }
 
+
 export function getApiBaseUrl(): string {
-  if (typeof window === "undefined") {
-    return "http://127.0.0.1:8000";
+  if (import.meta.env.DEV) {
+    const appUrl = new URL(window.location.origin);
+    return `${appUrl.protocol}//${appUrl.hostname}:8000`;
   }
 
-  const appUrl = new URL(window.location.origin);
-  return `${appUrl.protocol}//${appUrl.hostname}:8000`;
+  return window.location.origin;
 }
+
 
 export function authenticatedFetch(
   input: RequestInfo | URL,

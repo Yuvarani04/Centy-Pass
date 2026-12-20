@@ -1,0 +1,10 @@
+# Block direct access to production credentials
+<Files "config.production.php">
+    Require all denied
+</Files>
+
+# Block direct web access to internal backend folders
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(src|vendor|migrations)(/|$) - [F,L]
+</IfModule>

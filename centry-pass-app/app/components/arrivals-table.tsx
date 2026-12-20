@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import type { VisitorRecord } from "../data/arrivals";
 import { StatusBadge } from "./status-badge";
@@ -6,13 +7,33 @@ interface ArrivalsTableProps {
   title: string;
   rows: VisitorRecord[];
   onCheckOut?: (ref: string) => void;
+  paginated?: boolean;
 }
+
+const PAGE_SIZE = 6;
 
 export function ArrivalsTable({
   title,
   rows,
   onCheckOut,
+  paginated = false,
 }: ArrivalsTableProps) {
+  const [page, setPage] = useState(1);
+  const totalPages = paginated
+    ? Math.max(1, Math.ceil(rows.length / PAGE_SIZE))
+    : 1;
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = paginated ? (currentPage - 1) * PAGE_SIZE : 0;
+  const displayedRows = paginated
+    ? rows.slice(startIndex, startIndex + PAGE_SIZE)
+    : rows;
+
+  useEffect(() => {
+    if (paginated && page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [paginated, page, totalPages]);
+
   return (
     <div className="mt-6 bg-white border border-[#e2e8f0] rounded-lg overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-[#e2e8f0] px-3 py-3 sm:px-4">
@@ -37,7 +58,7 @@ export function ArrivalsTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-[#e2e8f0]">
-            {rows.length === 0 ? (
+            {displayedRows.length === 0 ? (
               <tr>
                 <td
                   colSpan={10}
@@ -47,7 +68,7 @@ export function ArrivalsTable({
                 </td>
               </tr>
             ) : (
-              rows.map((row) => (
+              displayedRows.map((row) => (
                 <tr key={row.ref} className="hover:bg-[#f8fafc]">
                   <td className="py-2.5 px-4 font-mono text-xs font-medium text-[#334155]">
                     {row.ref}
@@ -119,6 +140,49 @@ export function ArrivalsTable({
           </tbody>
         </table>
       </div>
+      {paginated && (
+        <div className="flex flex-col items-start gap-2 border-t border-[#e2e8f0] px-3 py-3 text-xs text-[#475569] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4">
+          <span>
+            Showing {rows.length === 0 ? 0 : startIndex + 1}-
+            {Math.min(startIndex + PAGE_SIZE, rows.length)} of {rows.length}
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setPage((current) => Math.max(1, current - 1))}
+              disabled={currentPage === 1}
+              className="px-2 py-0.5 rounded cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 hover:bg-[#f1f5f9]"
+            >
+              Previous
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPage(p)}
+                aria-current={currentPage === p ? "page" : undefined}
+                className={`px-2 py-0.5 rounded cursor-pointer ${
+                  currentPage === p
+                    ? "bg-[#1d4ed8] text-white font-semibold"
+                    : "text-[#475569] hover:bg-[#f1f5f9]"
+                }`}
+              >
+                {p}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                setPage((current) => Math.min(totalPages, current + 1))
+              }
+              disabled={currentPage === totalPages}
+              className="px-2 py-0.5 rounded cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 hover:bg-[#f1f5f9]"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -5,6 +5,7 @@ export default [
   route("registration-success", "routes/registration-success.tsx"),
   route("visitor-pass", "routes/visitor-pass.tsx"),
   route("confirm-arrival", "routes/confirm-arrival.tsx"),
+  route("gate-registration-qr", "routes/gate-registration-qr.tsx"),
   route("sign-in", "routes/sign-in.tsx"),
   route("security-dashboard", "routes/security-dashboard.tsx"),
   route("security-visitors", "routes/security-visitors.tsx"),

@@ -42,6 +42,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function HydrateFallback() {
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      Loading Centry Pass...
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <CentryPassProvider>

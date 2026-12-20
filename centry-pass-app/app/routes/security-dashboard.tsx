@@ -60,7 +60,12 @@ export default function SecurityDashboard() {
         <div><h2 className="font-semibold text-slate-900">Visitors activity</h2><p className="mt-0.5 text-xs text-slate-500">Review arrivals and check visitors out when they leave.</p></div>
         <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{visitors.length} total records</span>
       </div>
-      <ArrivalsTable title="Campus Visitor Log" rows={visitors} onCheckOut={checkOutVisitor} />
+      <ArrivalsTable
+        title="Campus Visitor Log"
+        rows={visitors}
+        onCheckOut={checkOutVisitor}
+        paginated
+      />
     </SecurityConsole>
   );
 }

@@ -1,0 +1,12 @@
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Private production configuration
+config.local.php
+config.production.php
+
+# Logs
+*.log

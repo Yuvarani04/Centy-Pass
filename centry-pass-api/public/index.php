@@ -17,12 +17,26 @@ $app->addBodyParsingMiddleware();
 $app->addRoutingMiddleware();
 $app->addErrorMiddleware(true, true, true);
 
+$isProduction = isset($_SERVER['HTTP_HOST'])
+    && $_SERVER['HTTP_HOST'] === 'centrypass.42web.io';
+
+if ($isProduction) {
+    $dbConfig = require __DIR__ . '/../config.production.php';
+} else {
+    $dbConfig = [
+        'host'     => getenv('DB_HOST') ?: '127.0.0.1',
+        'database' => getenv('DB_NAME') ?: 'centry',
+        'username' => getenv('DB_USER') ?: 'root',
+        'password' => getenv('DB_PASS') !== false ? getenv('DB_PASS') : '',
+    ];
+}
+
 $db = new Medoo([
     'type'     => 'mysql',
-    'host'     => getenv('DB_HOST') ?: '127.0.0.1',
-    'database' => getenv('DB_NAME') ?: 'centry',
-    'username' => getenv('DB_USER') ?: 'root',
-    'password' => getenv('DB_PASS') !== false ? getenv('DB_PASS') : '',
+    'host'     => $dbConfig['host'],
+    'database' => $dbConfig['database'],
+    'username' => $dbConfig['username'],
+    'password' => $dbConfig['password'],
 ]);
 
 $allowedOrigins = array_filter(array_map('trim', [
