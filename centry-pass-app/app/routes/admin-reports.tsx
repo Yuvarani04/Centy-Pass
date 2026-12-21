@@ -5,6 +5,7 @@ import { FormInput, FormSelect } from "../components/form-fields";
 import { TODAY_LABEL } from "../data/arrivals";
 import { useCentryStore } from "../context/centry-store";
 import { downloadCsv } from "../utils/csv";
+import { dateLabelToIso, isoToDateLabel } from "../utils/date";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -32,8 +33,8 @@ export default function AdminReports() {
     refreshSecurityUsers,
   } = useCentryStore();
   const [category, setCategory] = useState("All");
-  const [fromDate, setFromDate] = useState("01 Dec 2026");
-  const [toDate, setToDate] = useState(TODAY_LABEL);
+  const [fromDate, setFromDate] = useState("2026-12-01");
+  const [toDate, setToDate] = useState(dateLabelToIso(TODAY_LABEL));
 
   useEffect(() => {
     void refreshVisitors();
@@ -47,11 +48,12 @@ export default function AdminReports() {
   }, [refreshVisitors, refreshSecurityUsers]);
 
   const todayVisitors = visitors.filter((v) => v.date === TODAY_LABEL);
-  const parseReportDate = (value: string) => Date.parse(value);
+  const parseReportDate = (value: string) =>
+    Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value : dateLabelToIso(value));
   const fromTime = parseReportDate(fromDate);
   const toTime = parseReportDate(toDate);
   const visitorsInPeriod = visitors.filter((visitor) => {
-    const visitorTime = parseReportDate(visitor.date);
+    const visitorTime = parseReportDate(dateLabelToIso(visitor.date));
     if (Number.isNaN(visitorTime)) return false;
     if (!Number.isNaN(fromTime) && visitorTime < fromTime) return false;
     if (!Number.isNaN(toTime) && visitorTime > toTime + 86_400_000) return false;
@@ -75,7 +77,7 @@ export default function AdminReports() {
       id: "RPT-103",
       name: "Active Visitor Passes",
       category: "Compliance",
-      period: `${fromDate} - ${toDate}`,
+      period: `${isoToDateLabel(fromDate)} - ${isoToDateLabel(toDate)}`,
       records: activeVisitors.length,
     },
     {
@@ -156,12 +158,14 @@ export default function AdminReports() {
         <FormInput
           id="reportFrom"
           label="From"
+          type="date"
           value={fromDate}
           onChange={setFromDate}
         />
         <FormInput
           id="reportTo"
           label="To"
+          type="date"
           value={toDate}
           onChange={setToDate}
         />

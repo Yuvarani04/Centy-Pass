@@ -8,6 +8,7 @@ interface ArrivalsTableProps {
   rows: VisitorRecord[];
   onCheckOut?: (ref: string) => void;
   paginated?: boolean;
+  resetKey?: string;
 }
 
 const PAGE_SIZE = 6;
@@ -17,6 +18,7 @@ export function ArrivalsTable({
   rows,
   onCheckOut,
   paginated = false,
+  resetKey,
 }: ArrivalsTableProps) {
   const [page, setPage] = useState(1);
   const totalPages = paginated
@@ -33,6 +35,10 @@ export function ArrivalsTable({
       setPage(totalPages);
     }
   }, [paginated, page, totalPages]);
+
+  useEffect(() => {
+    if (paginated) setPage(1);
+  }, [paginated, resetKey]);
 
   return (
     <div className="mt-6 bg-white border border-[#e2e8f0] rounded-lg overflow-hidden">
@@ -142,10 +148,12 @@ export function ArrivalsTable({
       </div>
       {paginated && (
         <div className="flex flex-col items-start gap-2 border-t border-[#e2e8f0] px-3 py-3 text-xs text-[#475569] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4">
-          <span>
-            Showing {rows.length === 0 ? 0 : startIndex + 1}-
-            {Math.min(startIndex + PAGE_SIZE, rows.length)} of {rows.length}
-          </span>
+          <div className="flex flex-col gap-0.5">
+            <span>
+              Showing {rows.length === 0 ? 0 : startIndex + 1}-
+              {Math.min(startIndex + PAGE_SIZE, rows.length)} of {rows.length}
+            </span>
+          </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"

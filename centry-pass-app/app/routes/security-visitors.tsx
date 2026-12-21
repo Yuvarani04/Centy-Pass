@@ -1,10 +1,10 @@
 import { useState } from "react";
 import type { Route } from "./+types/security-visitors";
 import { SecurityConsole } from "../components/security-console";
-import { FormSelect } from "../components/form-fields";
+import { FormInput, FormSelect } from "../components/form-fields";
 import { ArrivalsTable } from "../components/arrivals-table";
-import { TODAY_LABEL } from "../data/arrivals";
 import { useCentryStore } from "../context/centry-store";
+import { dateLabelToIso } from "../utils/date";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -23,19 +23,16 @@ export default function SecurityVisitors() {
     checkOutVisitor,
   } = useCentryStore();
 
-  const [dateFilter, setDateFilter] = useState("All");
+  const [dateFilter, setDateFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [hostFilter, setHostFilter] = useState("All");
   const [search, setSearch] = useState("");
 
-  const availableDates = [
-    "All",
-    ...Array.from(new Set([TODAY_LABEL, ...visitors.map((v) => v.date)])),
-  ];
   const hostOptions = ["All", ...employees.map((e) => e.name)];
 
   const filtered = visitors.filter((item) => {
-    const matchesDate = dateFilter === "All" || item.date === dateFilter;
+    const matchesDate =
+      dateFilter === "" || dateLabelToIso(item.date) === dateFilter;
     const matchesStatus =
       statusFilter === "All" || item.status === statusFilter;
     const matchesHost = hostFilter === "All" || item.host === hostFilter;
@@ -57,11 +54,11 @@ export default function SecurityVisitors() {
   return (
     <SecurityConsole activeTab="visitors">
       <div className="grid grid-cols-1 items-end gap-3 rounded-lg border border-[#e2e8f0] bg-white p-3 sm:grid-cols-2 sm:gap-4 sm:p-4 lg:grid-cols-4">
-        <FormSelect
+        <FormInput
           id="dateFilter"
           label="Date"
+          type="date"
           value={dateFilter}
-          options={availableDates}
           onChange={setDateFilter}
         />
         <FormSelect
@@ -105,6 +102,8 @@ export default function SecurityVisitors() {
         title="Visitor Directory"
         rows={filtered}
         onCheckOut={checkOutVisitor}
+        paginated
+        resetKey={[dateFilter, statusFilter, hostFilter, search].join("|")}
       />
     </SecurityConsole>
   );
